@@ -16,7 +16,7 @@ See `docs/minimal-core-extraction-plan.zh-CN.md` for the design plan.
 ## Quick Start
 
 ```bash
-cd /Users/dlv/hermes-lite
+cd ~/hermes-lite
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -32,7 +32,7 @@ hermes-lite
 项目要求 Python 3.11+。
 
 ```bash
-cd /Users/dlv/hermes-lite
+cd ~/hermes-lite
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -41,7 +41,7 @@ pip install -e ".[dev]"
 如果本机没有 `python3.11`，可以用 `uv` 创建环境：
 
 ```bash
-cd /Users/dlv/hermes-lite
+cd ~/hermes-lite
 uv venv --python 3.11
 source .venv/bin/activate
 uv pip install -e ".[dev]"
@@ -50,7 +50,7 @@ uv pip install -e ".[dev]"
 ### 2. 运行基础测试
 
 ```bash
-cd /Users/dlv/hermes-lite
+cd ~/hermes-lite
 source .venv/bin/activate
 pytest
 ```
@@ -184,22 +184,3 @@ http://0.0.0.0:8088/feishu/webhook
 ```
 
 生产/公网测试时，需要用 nginx、Cloudflare Tunnel、ngrok 等把该地址暴露给飞书事件订阅。
-
-### 8. 当前交付边界
-
-已实现：
-
-- CLI REPL
-- OpenAI-compatible Agent loop
-- SQLite 状态
-- 文件、shell、todo、memory、skills、execute_code、Tavily web 工具
-- local sandbox + 审批
-- 轻量 checkpoint
-- 飞书 Webhook gateway
-
-仍是轻量版或待增强：
-
-- MCP 目前只实现 `mcp_list` 配置可见，尚未接完整 stdio MCP client。
-- `execute_code` 是策略层限制，不是强隔离容器。
-- 飞书只保留文本 Webhook 主链路，不含卡片、附件、文档、评论、WebSocket 长连接。
-- 会话压缩是简单 extractive summary，未接模型摘要器。
